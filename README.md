@@ -111,13 +111,16 @@ curl -H "x-token: motdepasse" http://127.0.0.1:5000/sales-by-country
 
 
 ## Authentification GitHub
-*(À ne pas confondre avec le token de l'API ci-dessus.)*
+*(À ne pas confondre avec le token de l'API décrit plus haut.)*
 
-Pour envoyer le projet sur GitHub (`git push`), l'authentification se fait par :
+Pour envoyer le projet sur GitHub (commande `git push`), j'ai utilisé la **connexion par le navigateur** : au premier `git push`, le *Git Credential Manager* de Windows ouvre une page GitHub sur laquelle on s'identifie, puis mémorise l'accès.
 
-- **Token d'accès personnel** : créé dans GitHub (Settings, Developer settings, Personal access tokens), utilisé comme mot de passe lors du `git push` en HTTPS ;
-- **ou clé SSH** : `ssh-keygen`, ajout de la clé publique dans GitHub, test avec `ssh -T git@github.com`.
+Deux autres méthodes existent :
 
+- **Token d'accès personnel** : créé dans GitHub (*Settings*, *Developer settings*, *Personal access tokens*), il se colle à la place du mot de passe lors du `git push` en HTTPS. Il est préférable de le limiter au seul dépôt concerné.
+- **Clé SSH** : `ssh-keygen` génère une paire de clés, la clé publique est ajoutée dans GitHub (*Settings*, *SSH and GPG keys*), et `ssh -T git@github.com` teste la connexion.
+
+Aucun token ni aucune clé n'est stocké dans le dépôt.
 
 
 ## Fichiers du projet
